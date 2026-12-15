@@ -1,399 +1,373 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Ashi Malhotra, MCA (Integrated) student and aspiring web developer skilled in HTML, CSS, Bootstrap, Python and SQL.">
-
-    <title>Ashi Malhotra | Web Developer Portfolio</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashi Malhotra | Web Developer Portfolio</title>
+<meta name="description" content="Portfolio of Ashi Malhotra, MCA (Integrated) student and aspiring web developer skilled in Python, SQL, HTML, CSS and Bootstrap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#243a2d;--navy2:#2f4a3a;--sky:#eef2e3;--cream:#f4f3e6;--blue:#9cc79f;--ink:#1f3226;--soft:#b9c9b8;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--navy);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+section{position:relative;padding:110px 6vw}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,76px);line-height:1.02}
+h2 em{font-style:italic;color:var(--blue)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:80}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw}
+.logo{font-family:var(--serif);font-size:24px}.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-left:3px}
+.links{display:flex;gap:30px;font-size:13px;color:#e6efe0}
+.links a{opacity:.8;transition:opacity .25s}.links a:hover,.links a.on{opacity:1;color:#b5d6ae}
+.menu{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.nr{display:flex;gap:14px;align-items:center}
+.snd{position:relative;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid #567a63;background:rgba(36,58,45,.6);color:#fff;font-size:16px;cursor:pointer;transition:.25s}
+.snd:hover,.snd[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+#hero{min-height:100vh;padding-bottom:70px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(1200px 600px at 60% 30%,#3d5f49 0%,var(--navy) 70%)}
+.float{position:absolute;border-radius:12px;padding:16px 18px;background:rgba(47,74,58,.8);border:1px solid #4d6e58;box-shadow:0 30px 60px rgba(0,0,0,.45);font-family:var(--mono);font-size:12px;line-height:1.7;color:#d8e8d2;animation:drift 9s ease-in-out infinite;white-space:pre}
+.float b{color:#b5d6ae;font-weight:400}.float u{text-decoration:none;color:#cfe6b8}
+.f1{left:4vw;top:17vh;animation-delay:-2s}.f2{left:30vw;top:22vh;opacity:.75;animation-delay:-5s}.f3{right:10vw;top:15vh;animation-delay:-1s}
+@keyframes drift{50%{transform:translateY(-14px)}}
+.portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:76vh;max-height:760px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translate(-50%,60px)}}
+.hero-copy{position:relative;z-index:2;animation:rise2 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise2{from{opacity:0;transform:translateY(40px)}}
+.hero-copy small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.hero-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:1;margin:14px 0 18px;max-width:9em}
+.type{font-family:var(--mono);font-size:15px;color:#b5d6ae;margin-bottom:30px;min-height:22px}
+.type::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#f2f0ea;color:var(--ink);padding:8px 26px 8px 8px;border-radius:99px;font-family:var(--serif);font-style:italic;font-size:18px;transition:transform .3s,box-shadow .3s}
+.pill span{width:38px;height:38px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--sans);transition:transform .3s}
+.pill:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(156,199,159,.35)}.pill:hover span{transform:rotate(-45deg)}
+.pill.ghost{background:transparent;color:#fff;border:1px solid #567a63;padding:8px 26px}
+.quote{position:absolute;right:6vw;bottom:80px;z-index:2;max-width:290px;font-family:var(--serif);font-size:18px;line-height:1.35;color:#e6efe0;text-align:right}
+.quote b{display:block;font-weight:400;font-style:italic;font-size:30px;margin-top:6px}
+#about{background:linear-gradient(180deg,#dde6cd,var(--sky));color:var(--ink);display:grid;grid-template-columns:minmax(260px,.8fr) 1.5fr;gap:6vw;align-items:center}
+.arch{aspect-ratio:3/4;background:var(--blue);border-radius:999px 999px 18px 18px;overflow:hidden;display:grid;place-items:center;font-family:var(--serif);font-size:90px}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s}.arch:hover img{transform:scale(1.05)}
+#about h2{font-size:clamp(32px,4.4vw,58px)}#about h2 em{color:#4f7a5a}
+.about-p{max-width:56ch;margin:26px 0 38px;line-height:1.7;color:#46604f}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid #b6c7ae;padding-top:22px}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:26px}
+.facts span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6f8472}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(72px,12vw,160px);line-height:.9;background:linear-gradient(#fff,#9fb8a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{margin-top:14px;color:var(--soft);max-width:22ch;line-height:1.5;border-top:1px solid #44624e;padding-top:14px}
+#work{background:linear-gradient(#243a2d,#2a4334);padding-bottom:70px;overflow:hidden}
+.stage{position:relative;height:clamp(260px,38vw,430px);perspective:1400px;margin:30px 0 50px}
+.card{position:absolute;left:50%;top:0;width:min(62vw,640px);aspect-ratio:16/10;margin-left:calc(min(62vw,640px)/-2);border-radius:14px;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s;box-shadow:0 40px 80px rgba(0,0,0,.55);cursor:pointer}
+.card strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,56px);line-height:1}
+.card span{font-family:var(--mono);font-size:12px;opacity:.85}
+.card[data-pos="0"]{transform:none}
+.card[data-pos="-1"]{transform:translateX(-62%) translateZ(-260px) rotateY(32deg);filter:brightness(.55)}
+.card[data-pos="1"]{transform:translateX(62%) translateZ(-260px) rotateY(-32deg);filter:brightness(.55)}
+.card[data-pos="far"]{opacity:0;pointer-events:none;transform:translateZ(-500px)}
+.info{display:grid;grid-template-columns:1.1fr 1.2fr auto;gap:5vw;align-items:end}
+.info small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.info h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1;margin-top:8px}
+.info p{color:#d3e0cf;line-height:1.6;max-width:52ch}
+.info .tech{margin-top:12px;font-family:var(--mono);font-size:12px;color:#b5d6ae}
+.ctrl{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:22px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid #567a63;background:transparent;color:#fff;cursor:pointer;font-size:17px;transition:.25s}
+.ctrl button:hover{background:var(--blue);border-color:var(--blue)}
+.visit{display:inline-block;margin:16px 18px 0 0;font-family:var(--serif);font-style:italic;border-bottom:1px solid var(--blue);padding-bottom:2px}
+#skills{background:var(--cream);color:var(--ink);min-height:100vh;overflow:hidden}
+#skills .label{color:#4f7a5a}
+.legend{position:absolute;right:6vw;top:120px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6d806f;line-height:2}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.field{position:absolute;inset:260px 0 0 0;touch-action:none}
+.bub{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;cursor:grab;user-select:none;text-align:center;will-change:transform;box-shadow:inset -8px -10px 20px rgba(0,0,0,.18),0 14px 28px rgba(31,50,38,.18)}
+.bub:active{cursor:grabbing}
+.bub.dark{background:radial-gradient(circle at 30% 30%,#4f7058,#22372a)}
+.bub.light{background:radial-gradient(circle at 30% 30%,#e4efd9,#a3c49d);color:#1f3226}
+.hint{position:absolute;left:6vw;bottom:30px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#78907b}
+#edu{background:linear-gradient(135deg,#cfdcc2,#eef2e3);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;min-height:80vh}
+#edu .label{color:#4f7a5a}
+.year{font-family:var(--serif);font-size:clamp(90px,16vw,230px);line-height:1;text-align:center;color:#2f4a3a}
+.entry h2{font-size:clamp(34px,4.4vw,56px)}.entry h2 em{color:#6f8f78}
+.entry h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:26px 0 6px}
+.entry p{color:#4d6653;line-height:1.6}
+#contact{text-align:center;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#contact h2{font-size:clamp(48px,9vw,128px)}#contact h2 em{color:#b5d6ae}
+form{margin:40px 0 24px;width:min(520px,100%);display:grid;gap:12px;text-align:left}
+input,textarea{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #4d6e58;background:var(--navy2);color:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+form button{justify-self:start;border:0;cursor:pointer;background:#fff;color:var(--ink);padding:14px 32px;border-radius:99px;font-family:var(--serif);font-style:italic;font-size:20px;transition:.3s}
+form button:hover{background:var(--blue);color:#fff}
+#note{font-size:13px;color:#b5d6ae;min-height:18px}
+.social{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;color:var(--soft);font-size:14px;margin-top:10px}
+.social a:hover{color:#fff}
+footer{margin-top:70px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#7d9683}
+#avatar{aspect-ratio:400/560;perspective:900px}
+#tilt{width:100%;height:100%;transform-origin:50% 85%}
+#tilt svg{width:100%;height:100%;display:block}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .07s}
+.blink .lid{transform:scaleY(1)}
+.hero-copy h1,.hero-copy small{text-shadow:0 2px 30px rgba(36,58,45,.95)}
+#certs{background:linear-gradient(#2a4334,var(--navy))}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:34px}
+.cert{border:1px solid #4d6e58;border-radius:14px;padding:26px;background:var(--navy2);display:flex;flex-direction:column;gap:10px;min-height:190px}
+.cert small{font-family:var(--mono);font-size:11px;color:var(--soft)}
+.cert h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+.cert button{margin-top:auto;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--blue);color:#fff;font-family:var(--serif);font-style:italic;font-size:18px;cursor:pointer;padding:0 0 2px}
+.cert .cact{margin-top:auto;display:flex;gap:22px;align-items:center;flex-wrap:wrap}.cact button{margin:0}
+.vf{font-family:var(--serif);font-style:italic;font-size:18px;color:#b5d6ae}
+#modal{position:fixed;inset:0;z-index:90;background:rgba(14,24,18,.88);display:none;place-items:center;padding:4vw}
+#modal.open{display:grid}
+#modal .box{position:relative;width:min(900px,100%);background:#fff;color:var(--ink);border-radius:12px;overflow:hidden}
+#modal img,#modal iframe{display:block;width:100%;height:80vh;border:0;object-fit:contain;background:#fff}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
+@media(max-width:860px){
+.links{position:fixed;inset:0 0 auto 0;flex-direction:column;background:var(--navy);padding:90px 6vw 30px;gap:18px;font-size:18px;transform:translateY(-100%);transition:transform .4s}
+.links.open{transform:none}.menu{display:block;position:relative;z-index:60}
+section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3{top:22vh;font-size:10px;right:4vw}
+.portrait{height:56vh}.hero-copy{margin-bottom:6vh}
+#about,#edu{grid-template-columns:1fr}.arch{max-width:340px}#numbers{grid-template-columns:1fr}
+.info{grid-template-columns:1fr;gap:20px}
+.card{width:78vw;margin-left:-39vw}.card[data-pos="-1"]{transform:translateX(-78%) translateZ(-260px) rotateY(32deg)}.card[data-pos="1"]{transform:translateX(78%) translateZ(-260px) rotateY(-32deg)}
+.legend{position:static;margin:20px 0}.field{inset:330px 0 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+#about .label,#skills .label,#edu .label,#skills h2 em,#about h2 em{color:#4f7a5a}
+.ctrl button:hover,form button:hover{color:var(--ink)}
+</style>
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container">
-
-            <a class="navbar-brand" href="#home" aria-label="Back to top">
-                <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px"
-                    fill="#1f1f1f">
-                    <path
-                        d="M0-360v-240h48v89h108v-89h48v240h-48v-103H48v103H0Zm316 0v-192h-70v-48h188v48h-70v192h-48Zm160 0v-206q0-15 9.5-24.5T510-600h200q15 0 24.5 9.5T744-566v206h-48v-192h-62v150h-48v-150h-62v192h-48Zm326 0v-240h48v192h110v48H802Z" />
-                </svg>
-            </a>
-
-            <!-- Menu button for mobile -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navMenu">
-                <div class="navbar-nav ms-auto">
-                    <a class="nav-link" href="#home">Home</a>
-                    <a class="nav-link" href="#about">About</a>
-                    <a class="nav-link" href="#skills">Skills</a>
-                    <a class="nav-link" href="#projects">Projects</a>
-                    <a class="nav-link" href="#education">Education</a>
-                    <a class="nav-link" href="#contact">Contact</a>
-                </div>
-            </div>
-
-        </div>
-    </nav>
-
-    <!-- Home Section -->
-    <section id="home" class="py-5">
-        <div class="container">
-            <div class="row align-items-center min-vh-75">
-
-                <!-- Left Side -->
-                <div class="col-md-7">
-
-                    <p class="text-primary fw-bold">ASPIRING WEB DEVELOPER</p>
-
-                    <h1>Hi, I'm <br>
-                        <span class="gradient-text">Ashi Malhotra</span>
-                    </h1>
-
-                    <h2 class="text-secondary">MCA Integrated Student</h2>
-
-                    <p class="lead mt-3">
-                        I build simple, responsive websites with HTML, CSS and Bootstrap,
-                        and Python projects with SQL. I'm looking for an internship
-                        where I can learn from a team and contribute.
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-2 mt-4">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="Ashi%20Malhotra%20-%20Resume.pdf" class="btn btn-outline-primary" download>Download Resume</a>
-                        <a href="#contact" class="btn btn-outline-primary">Contact Me</a>
-                    </div>
-
-                </div>
-
-                <!-- Right Side -->
-                <div class="col-md-5 text-center">
-                    <div class="profile-card">
-                        <img src="ashi.png" alt="Portrait of Ashi Malhotra" class="profile-img">
-                        <h5 class="mt-3">MCA Integrated Student</h5>
-                        <p class="mb-0">Learning • Building • Growing</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-5 bg-light">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">About Me</h2>
-                <p class="text-secondary">A little more about what I do</p>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-
-                    <p class="text-secondary">
-                        I'm pursuing an MCA (Integrated) at Raja Balwant Technical Campus, Agra.
-                        I enjoy turning what I learn in class into small, working projects.
-                    </p>
-
-                    <p class="text-secondary">
-                        So far I have built a Python student record system that won an
-                        academic project award, and this portfolio website. Next, I want to
-                        build web apps that combine Python, SQL and front-end skills.
-                    </p>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-5">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">My <span class="gradient-text">Skills</span></h2>
-                <p class="text-secondary">Technologies I use and where I've used them</p>
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon python-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                alt="Python logo" width="42">
-                        </div>
-                        <h5>Python</h5>
-                        <p>Programming, file handling and OOP basics</p>
-                        <span class="skill-tag">Used in Student Management System</span>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon sql-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                                alt="SQL logo" width="42">
-                        </div>
-                        <h5>SQL</h5>
-                        <p>Database queries and DBMS basics</p>
-                        <span class="skill-tag">Learning</span>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon html-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                alt="HTML logo" width="42">
-                        </div>
-                        <h5>HTML</h5>
-                        <p>Building webpage structure</p>
-                        <span class="skill-tag">Used in this portfolio</span>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon css-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                                alt="CSS logo" width="42">
-                        </div>
-                        <h5>CSS</h5>
-                        <p>Styling and page layouts</p>
-                        <span class="skill-tag">Used in this portfolio</span>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon bootstrap-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
-                                alt="Bootstrap logo" width="42">
-                        </div>
-                        <h5>Bootstrap</h5>
-                        <p>Responsive web design</p>
-                        <span class="skill-tag">Used in this portfolio</span>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-sm-6">
-                    <div class="skill-card">
-                        <div class="skill-icon java-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                                alt="Java logo" width="42">
-                        </div>
-                        <h5>Java</h5>
-                        <p>Programming fundamentals</p>
-                        <span class="skill-tag">Learning</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-5">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">My <span class="gradient-text">Projects</span></h2>
-                <p class="text-secondary">Projects I've built while learning</p>
-            </div>
-
-            <div class="row g-4">
-
-                <!-- Portfolio Project -->
-                <div class="col-md-6">
-                    <div class="project-card">
-                        <div class="project-icon portfolio-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                alt="HTML logo" width="42">
-                        </div>
-
-                        <span class="project-label">Web Development</span>
-                        <h4>Personal Portfolio Website</h4>
-
-                        <p>
-                            A responsive portfolio that shows my skills, education and
-                            projects, with a working contact form. Hosted on GitHub Pages.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>Bootstrap</span>
-                        </div>
-
-                        <div class="d-flex flex-wrap gap-2 mt-4">
-                            <a href="https://ashimalhotra1611.github.io/ashi--portofolio-/" target="_blank"
-                                rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
-                            <a href="https://github.com/ashimalhotra1611/ashi--portofolio-" target="_blank"
-                                rel="noopener noreferrer" class="btn btn-outline-primary">View Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Python Project -->
-                <div class="col-md-6">
-                    <div class="project-card">
-                        <div class="project-icon python-bg">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                alt="Python logo" width="42">
-                        </div>
-
-                        <span class="project-label">Python Development</span>
-                        <h4>Student Management System</h4>
-
-                        <p>
-                            A Python project to manage student records. You can add, view,
-                            search and delete students, and the data is saved in JSON files.
-                            Won an academic project award.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>JSON</span>
-                            <span>File Handling</span>
-                        </div>
-
-                        
-                    <a href="https://github.com/ashimalhotra1611/Student-Management-System" target="_blank"
-                            rel="noopener noreferrer" class="btn btn-outline-primary mt-4">View Code</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="py-5 education-section">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold section-title">My <span>Education</span></h2>
-                <p class="text-secondary">My academic journey</p>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-
-                    <div class="education-card p-4 p-md-5">
-
-                        <div class="education-icon mb-3" aria-hidden="true">🎓</div>
-
-                        <span class="education-status">Currently Pursuing</span>
-
-                        <h3 class="fw-bold mt-3">MCA (Integrated)</h3>
-
-                        <h5 class="mt-3">Raja Balwant Technical Campus, Agra</h5>
-
-                        <p class="text-secondary mb-2">
-                            Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU)
-                        </p>
-
-                        <p class="mb-0">2024 – Expected 2028</p>
-
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5 bg-light">
-        <div class="container">
-
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Get in <span class="gradient-text">Touch</span></h2>
-                <p class="text-secondary">
-                    Have an internship or project opportunity? Send me a message or email me at
-                    <a href="mailto:ashimalhotra1611@gmail.com">ashimalhotra1611@gmail.com</a>.
-                </p>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-
-                    <div class="contact-card p-4 p-md-5">
-
-                        <form action="https://formsubmit.co/ashimalhotra1611@gmail.com" method="POST">
-
-                            <input type="hidden" name="_subject" value="New Portfolio Message">
-                            <input type="hidden" name="_captcha" value="true">
-
-                            <div class="mb-4">
-                                <label for="name" class="form-label fw-semibold">Your Name</label>
-                                <input type="text" id="name" name="name" class="form-control"
-                                    placeholder="Enter your name" required>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="email" class="form-label fw-semibold">Your Email</label>
-                                <input type="email" id="email" name="email" class="form-control"
-                                    placeholder="Enter your email" required>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="message" class="form-label fw-semibold">Your Message</label>
-                                <textarea id="message" name="message" class="form-control" rows="5"
-                                    placeholder="Write your message..." required></textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary px-4 py-2">Send Message</button>
-
-                        </form>
-
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="portfolio-footer py-4">
-        <div class="container text-center">
-
-            <a href="#home" class="footer-brand">Ashi<span>.</span></a>
-
-            <p class="mt-2 mb-3">MCA Integrated Student | Aspiring Web Developer</p>
-
-            <div class="footer-links mb-3">
-                <a href="https://github.com/ashimalhotra1611" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/ashi-malhotra-9989983b3/" target="_blank"
-                    rel="noopener noreferrer">LinkedIn</a>
-                <a href="mailto:ashimalhotra1611@gmail.com">Email</a>
-            </div>
-
-            <hr>
-
-            <p class="small mb-0">© 2026 Ashi Malhotra</p>
-
-        </div>
-    </footer>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+<div id="bar"></div>
+<nav>
+<a class="logo" href="#hero">ashi<i></i></a>
+<div class="links" id="links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#edu">Education</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
+<div class="nr"><button class="snd" id="snd" aria-label="Turn sound effects on" aria-pressed="false" title="Sound effects (off)">🔇</button><button class="menu" id="menu" aria-label="Toggle menu">☰</button></div>
+</nav>
+
+<section id="hero">
+<div class="float f1">students = {}
+<b>def</b> add_student(id, name):
+    students[id] = name
+    save_json(students)</div>
+<div class="float f2"><b>&lt;nav</b> class=<u>"navbar"</u><b>&gt;</b>
+  &lt;a href=<u>"#work"</u>&gt;
+<b>&lt;/nav&gt;</b></div>
+<div class="float f3"><b>SELECT</b> name, marks
+<b>FROM</b> students
+<b>WHERE</b> marks &gt; 80;</div>
+<div class="portrait" id="avatar" role="img" aria-label="Illustrated avatar of Ashi whose eyes follow your cursor"><div id="tilt">
+<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cdb2"/><stop offset="1" stop-color="#dba58a"/></linearGradient>
+<linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2f24"/><stop offset="1" stop-color="#1e120d"/></linearGradient>
+<pattern id="st" width="20" height="22" patternUnits="userSpaceOnUse"><rect width="20" height="22" fill="#111"/><rect y="14" width="20" height="6" fill="#fff"/></pattern>
+<clipPath id="cl"><ellipse cx="160" cy="262" rx="17" ry="11"/></clipPath>
+<clipPath id="cr"><ellipse cx="240" cy="262" rx="17" ry="11"/></clipPath>
+</defs>
+<path d="M110 190C78 270 84 390 92 520L308 520C316 390 322 270 290 190C280 110 120 110 110 190Z" fill="url(#hr)"/>
+<path d="M60 560C60 490 95 450 150 430L250 430C305 450 340 490 340 560Z" fill="url(#sk)"/>
+<path d="M172 360L172 438Q200 458 228 438L228 360Z" fill="#d49b7d"/>
+<path d="M120 560C120 500 135 455 160 432Q200 474 240 432C265 455 280 500 280 560Z" fill="url(#st)" stroke="#111" stroke-width="5"/>
+<g id="head">
+<ellipse cx="114" cy="268" rx="9" ry="16" fill="#e2ae92"/><ellipse cx="286" cy="268" rx="9" ry="16" fill="#e2ae92"/>
+<path d="M112 255C112 190 150 160 200 160C250 160 288 190 288 255C288 320 250 372 200 372C150 372 112 320 112 255Z" fill="url(#sk)"/>
+<ellipse cx="142" cy="306" rx="18" ry="10" fill="#f0a090" opacity=".35"/><ellipse cx="258" cy="306" rx="18" ry="10" fill="#f0a090" opacity=".35"/>
+<path d="M108 255C100 160 150 128 200 128C250 128 300 160 292 255C285 205 250 172 200 176C150 172 115 205 108 255Z" fill="url(#hr)"/>
+<path d="M198 152C135 152 105 205 105 275L105 470L135 470C138 400 128 330 130 270C135 222 165 190 198 178Z" fill="url(#hr)"/>
+<path d="M202 152C265 152 295 205 295 275L295 470L265 470C262 400 272 330 270 270C265 222 235 190 202 178Z" fill="url(#hr)"/>
+<path d="M200 130Q198 150 196 176M120 300C118 360 122 410 124 450M280 300C282 360 278 410 276 450" stroke="#6b4636" stroke-width="2" fill="none" opacity=".6"/>
+<ellipse cx="160" cy="262" rx="17" ry="11" fill="#fff"/><ellipse cx="240" cy="262" rx="17" ry="11" fill="#fff"/>
+<g clip-path="url(#cl)"><g id="pl"><circle cx="160" cy="262" r="9" fill="#4a2c1d"/><circle cx="160" cy="262" r="4.5" fill="#0c0705"/><circle cx="163" cy="259" r="2" fill="#fff"/></g></g>
+<g clip-path="url(#cr)"><g id="pr"><circle cx="240" cy="262" r="9" fill="#4a2c1d"/><circle cx="240" cy="262" r="4.5" fill="#0c0705"/><circle cx="243" cy="259" r="2" fill="#fff"/></g></g>
+<ellipse class="lid" cx="160" cy="262" rx="19" ry="13" fill="#e6b99c"/><ellipse class="lid" cx="240" cy="262" rx="19" ry="13" fill="#e6b99c"/>
+<path d="M142 258Q160 245 178 258M222 258Q240 245 258 258M138 238Q160 228 182 236M218 236Q240 228 262 238" stroke="#2a1810" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M200 278Q195 300 202 306Q208 308 211 304" stroke="#c58e70" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M174 334Q200 350 230 330" stroke="#a8454a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="rgba(255,255,255,.08)" stroke="#d6a08a" stroke-width="3"><circle cx="160" cy="262" r="33"/><circle cx="240" cy="262" r="33"/></g>
+<path d="M193 258Q200 252 207 258M127 258L114 254M273 258L286 254" stroke="#d6a08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+</svg></div></div>
+<div class="hero-copy">
+<small>Hi, I'm Ashi Malhotra</small>
+<h1>Aspiring Web Developer &amp; Python Builder</h1>
+<div class="type" id="type"></div>
+<div class="btns"><a class="pill" href="#work"><span>→</span>See my work</a><a class="pill ghost" href="Ashi%20Malhotra%20-%20Resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+</div>
+<div class="quote">“I turn what I learn in class into small, working projects.”<b>Ashi</b></div>
+</section>
+
+<section id="about">
+<div class="arch reveal"><img src="ashi.jpg" alt="Ashi Malhotra" onerror="this.replaceWith(document.createTextNode('A'))"></div>
+<div class="reveal">
+<div class="label">About me</div>
+<h2>I'm Ashi, an MCA student who learns by <em>building</em> real projects.</h2>
+<p class="about-p">I'm pursuing an MCA (Integrated) at Raja Balwant Technical Campus, Agra. I built a Python student record system that won an academic project award, and this portfolio. Next, I want to combine Python, SQL and front-end skills into full web apps, and I'm looking for an internship where I can learn from a team.</p>
+<div class="facts"><div><b>MCA (Int)</b><span>AKTU, Agra</span></div><div><b>Python · SQL</b><span>Back-end basics</span></div><div><b>HTML · CSS</b><span>Front-end</span></div></div>
+</div>
+</section>
+
+<section id="numbers">
+<div class="stat reveal"><b data-count="3">0</b><p>projects built so far, one still in progress</p></div>
+<div class="stat reveal"><b data-count="1">0</b><p>academic project award</p></div>
+<div class="stat reveal"><b data-count="6">0</b><p>technologies learned: Python, SQL, HTML, CSS, Bootstrap, Java</p></div>
+</section>
+
+<section id="work">
+<div class="label">Selected work</div>
+<div class="stage" id="stage"></div>
+<div class="info">
+<div><small id="pTech"></small><h3 id="pTitle"></h3></div>
+<div><p id="pDesc"></p><div class="tech" id="pTools"></div><a class="visit" id="pLink" href="#" target="_blank" rel="noopener">Live demo</a><a class="visit" id="pCode" href="#" target="_blank" rel="noopener">View code</a></div>
+<div class="ctrl"><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
+</div>
+</section>
+
+<section id="skills">
+<div class="label">Skills</div>
+<h2 class="reveal">The stack, <em>in your hands</em></h2>
+<div class="legend"><div><i style="background:#22372a"></i>Languages</div><div><i style="background:#a3c49d"></i>Web &amp; tools</div></div>
+<div class="field" id="field"></div>
+<div class="hint">Push, drag and throw them around. Turn on sound from the top bar</div>
+</section>
+
+<section id="edu">
+<div class="year reveal">2029</div>
+<div class="entry reveal">
+<div class="label">Education</div>
+<h2>Learning, building, <em>growing</em></h2>
+<h3>MCA (Integrated)</h3>
+<p>Raja Balwant Technical Campus, Agra<br>Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU)<br>2024 – Expected 2029</p>
+</div>
+</section>
+
+<section id="certs">
+<div class="label">Certificates</div>
+<h2 class="reveal">Proof of <em>learning</em></h2>
+<div class="cgrid" id="cgrid"></div>
+</section>
+<div id="modal" role="dialog" aria-label="Certificate preview"><div class="box"><button class="x" id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+
+<section id="contact">
+<h2 class="reveal">Have an internship or project? <em>Let's talk.</em></h2>
+<form id="form">
+<input id="n" placeholder="Your name" required aria-label="Your name">
+<input id="e" type="email" placeholder="Your email" required aria-label="Your email">
+<textarea id="m" placeholder="Your message" required aria-label="Your message"></textarea>
+<button type="submit">Send message</button>
+<div id="note" role="status"></div>
+</form>
+<div class="social"><a href="mailto:ashimalhotra1611@gmail.com">ashimalhotra1611@gmail.com</a><a href="https://github.com/ashimalhotra1611" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ashi-malhotra-9989983b3/" target="_blank" rel="noopener">LinkedIn</a></div>
+<footer>© 2026 Ashi Malhotra</footer>
+</section>
+
+<script>
+const projects=[
+{title:"Student Management System",tech:"Python project · Academic award",desc:"Add, view, search and delete student records. Data is saved in JSON files.",tools:"Python · JSON · File handling",link:"",code:"https://github.com/ashimalhotra1611/Student-Management-System",bg:"linear-gradient(135deg,#5d8a69,#1f3226)"},
+{title:"Personal Portfolio",tech:"Web development",desc:"This site: responsive, hosted on GitHub Pages, with a 3D project carousel and draggable skill bubbles.",tools:"HTML · CSS · JavaScript",link:"https://ashimalhotra1611.github.io/ashi--portofolio-/",code:"https://github.com/ashimalhotra1611/ashi--portofolio-",bg:"linear-gradient(135deg,#7da586,#2f4a3a)"},
+{title:"Placement Tracker",tech:"In progress",desc:"Track internship and placement applications in one place, built step by step with Django.",tools:"Python · Django",link:"",code:"https://github.com/ashimalhotra1611",bg:"linear-gradient(135deg,#486b55,#1d2f24)"}
+];
+const skills=[{n:"Python",t:"dark",s:120},{n:"SQL",t:"dark",s:96},{n:"Java",t:"dark",s:92},{n:"HTML",t:"light",s:104},{n:"CSS",t:"light",s:100},{n:"Bootstrap",t:"light",s:112},{n:"Django",t:"dark",s:90}];
+const $=id=>document.getElementById(id);
+/* sound effects: off by default, made with Web Audio (no audio files) */
+let AC=null,sndOn=false,lastPop=0;
+const snd=$('snd');
+snd.onclick=()=>{sndOn=!sndOn;snd.textContent=sndOn?'🔊':'🔇';snd.setAttribute('aria-pressed',sndOn);
+ snd.title='Sound effects ('+(sndOn?'on':'off')+')';snd.setAttribute('aria-label','Turn sound effects '+(sndOn?'off':'on'));
+ if(sndOn){AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();tone(660,.12,'sine',.07,990)}};
+function tone(f,d,type='sine',v=.05,f2){if(!sndOn||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+ o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+function pop(p){const n=performance.now();if(n-lastPop<70)return;lastPop=n;tone(280+p*520,.09,'triangle',.05)}
+document.addEventListener('click',e=>{if(e.target.closest('a,.ctrl button,.card'))tone(520,.08,'sine',.05)});
+/* nav, progress, active link */
+const links=$('links');$('menu').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+const secs=[...links.querySelectorAll('a')].map(a=>[a,document.querySelector(a.getAttribute('href'))]);
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
+ secs.forEach(([a,s])=>{const r=s.getBoundingClientRect();a.classList.toggle('on',r.top<innerHeight*.4&&r.bottom>innerHeight*.4)})});
+/* typing */
+const roles=["Python developer in the making","HTML, CSS & Bootstrap","Looking for an internship"];let ri=0,ci=0,del=false;
+(function t(){const w=roles[ri];$('type').textContent=w.slice(0,ci);
+ if(!del&&ci===w.length){del=true;return setTimeout(t,1500)}
+ if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+ ci+=del?-1:1;setTimeout(t,del?35:70)})();
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();
+ (function f(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* carousel */
+const stage=$('stage');let cur=0;
+projects.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.background=p.bg;c.innerHTML=`<span>${p.tech}</span><strong>${p.title}</strong>`;c.onclick=()=>go(i);stage.appendChild(c)});
+const cards=[...stage.children];
+function go(i){const n=projects.length;cur=(i+n)%n;tone(200,.35,'sine',.05,600);
+ cards.forEach((c,k)=>{let d=k-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;c.dataset.pos=Math.abs(d)>1?'far':d});
+ const p=projects[cur];$('pTitle').textContent=p.title;$('pTech').textContent=p.tech;$('pDesc').textContent=p.desc;$('pTools').textContent=p.tools;
+ $('pLink').style.display=p.link?'inline-block':'none';$('pLink').href=p.link||'#';$('pCode').href=p.code;
+ $('count').textContent=(cur+1)+' / '+n}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+let sx=null;stage.addEventListener('pointerdown',e=>sx=e.clientX);
+stage.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(cur+(e.clientX<sx?1:-1));sx=null});go(0);
+/* skill bubbles */
+const field=$('field');
+const B=skills.map(s=>{const el=document.createElement('div');el.className='bub '+s.t;el.textContent=s.n;el.style.width=el.style.height=s.s+'px';field.appendChild(el);
+ return{el,r:s.s/2,x:0,y:0,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,drag:false}});
+let W=0,H=0,mx=-999,my=-999;
+function size(){W=field.clientWidth;H=field.clientHeight;B.forEach((b,i)=>{b.x=W*(.1+.8*(i+.5)/B.length);b.y=H*(.3+.4*Math.random())})}
+size();addEventListener('resize',size);
+field.addEventListener('pointermove',e=>{const r=field.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+field.addEventListener('pointerleave',()=>{mx=my=-999});
+B.forEach(b=>{let lx,ly;
+ b.el.addEventListener('pointerdown',e=>{b.drag=true;pop(.4);b.el.setPointerCapture(e.pointerId);lx=e.clientX;ly=e.clientY});
+ b.el.addEventListener('pointermove',e=>{if(!b.drag)return;b.vx=(e.clientX-lx)*.8;b.vy=(e.clientY-ly)*.8;b.x+=e.clientX-lx;b.y+=e.clientY-ly;lx=e.clientX;ly=e.clientY});
+ b.el.addEventListener('pointerup',()=>b.drag=false)});
+(function tick(){B.forEach((a,i)=>{
+ if(!a.drag){a.vy+=.06;a.vx*=.995;a.vy*=.995;const dx=a.x-mx,dy=a.y-my,d=Math.hypot(dx,dy);
+  if(d<a.r+60){a.vx+=dx/d*.6;a.vy+=dy/d*.6}a.x+=a.vx;a.y+=a.vy}
+ if(a.x<a.r){a.x=a.r;a.vx=Math.abs(a.vx)*.8}if(a.x>W-a.r){a.x=W-a.r;a.vx=-Math.abs(a.vx)*.8}
+ if(a.y<a.r){a.y=a.r;a.vy=Math.abs(a.vy)*.8}if(a.y>H-a.r){a.y=H-a.r;a.vy=-Math.abs(a.vy)*.7}
+ for(let j=i+1;j<B.length;j++){const b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=a.r+b.r;
+  if(d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;const sp=Math.hypot(a.vx-b.vx,a.vy-b.vy);if(sp>1.5)pop(Math.min(sp/8,1));a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+   const k=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;a.vx-=k*nx;a.vy-=k*ny;b.vx+=k*nx;b.vy+=k*ny}}
+ a.el.style.transform=`translate(${a.x-a.r}px,${a.y-a.r}px)`});requestAnimationFrame(tick)})();
+/* avatar: eyes and head follow the cursor, with a blink every few seconds */
+const av=$('avatar'),tilt=$('tilt'),head=$('head'),pl=$('pl'),pr=$('pr');
+let tx=0,ty=0,cx=0,cy=0,ex=0,ey=0,tex=0,tey=0;
+function aim(x,y){const r=av.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height*.47),d=Math.hypot(dx,dy)||1,m=Math.min(1,d/260);
+ tex=dx/d*m*6.5;tey=dy/d*m*3;
+ tx=Math.max(-1,Math.min(1,(x-innerWidth/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(y-innerHeight/2)/(innerHeight/2)))}
+addEventListener('pointermove',e=>aim(e.clientX,e.clientY));
+addEventListener('pointerdown',e=>aim(e.clientX,e.clientY));
+(function loop(){ex+=(tex-ex)*.18;ey+=(tey-ey)*.18;cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;
+ pl.style.transform=pr.style.transform=`translate(${ex}px,${ey}px)`;
+ head.style.transform=`translate(${cx*6}px,${cy*4}px) rotate(${cx*3}deg)`;
+ tilt.style.transform=`rotateY(${cx*9}deg) rotateX(${-cy*5}deg)`;
+ requestAnimationFrame(loop)})();
+(function blink(){av.classList.add('blink');setTimeout(()=>av.classList.remove('blink'),130);setTimeout(blink,2500+Math.random()*3000)})();
+/* certificates: add more entries here. Put the image or PDF in a certificates/ folder of your repo */
+const certs=[{title:"Responsive Web Design",by:"freeCodeCamp, approx. 300 hours",year:"2026",file:"certificates/responsive-web-design.pdf",verify:"https://freecodecamp.org/certification/fcc-680032c5-cc9a-4565-8a88-99964b2e47cf/responsive-web-design-v9"},
+{title:"Python Essentials 1",by:"Cisco Networking Academy",year:"2026",file:"certificates/python-essentials-1.pdf"},
+{title:"Databases for Developers: Foundations",by:"Oracle Dev Gym",year:"",file:"certificates/oracle-databases-foundations.pdf"},
+{title:"Academic Project Award",by:"Student Management System",year:"",file:"certificates/project-award.jpg"}];
+$('cgrid').innerHTML=certs.map((c,i)=>`<div class="cert reveal"><small>${c.by}${c.year?' · '+c.year:''}</small><h3>${c.title}</h3><div class="cact"><button data-i="${i}">View certificate</button>${c.verify?`<a class="vf" href="${c.verify}" target="_blank" rel="noopener">Verify online</a>`:''}</div></div>`).join('');
+$('cgrid').querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const modal=$('modal');
+$('cgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=certs[b.dataset.i].file;
+ $('mbody').innerHTML=/\.pdf$/i.test(f)?`<iframe src="${f}" title="Certificate"></iframe>`:`<img src="${f}" alt="Certificate" onerror="this.alt='Certificate file not found. Add it to your repo at ${f}';this.style.padding='40px'">`;
+ modal.classList.add('open')};
+modal.onclick=e=>{if(e.target===modal||e.target.id==='mx')modal.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+/* contact form: opens the visitor's email app with the message filled in */
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const body=encodeURIComponent($('m').value+'\n\n'+$('n').value+' ('+$('e').value+')');
+ location.href='mailto:ashimalhotra1611@gmail.com?subject='+encodeURIComponent('Portfolio message from '+$('n').value)+'&body='+body;
+ $('note').textContent='Your email app should open with the message ready to send.';tone(660,.15);setTimeout(()=>tone(880,.22),120)});
+</script>
 </body>
-
 </html>
