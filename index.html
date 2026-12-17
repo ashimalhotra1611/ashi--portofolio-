@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#243a2d;--navy2:#2f4a3a;--sky:#eef2e3;--cream:#f4f3e6;--blue:#9cc79f;--ink:#1f3226;--soft:#b9c9b8;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+:root{--card:rgba(47,74,58,.8);--line:#4d6e58;--r:14px;--navy:#243a2d;--navy2:#2f4a3a;--sky:#eef2e3;--cream:#f4f3e6;--blue:#9cc79f;--ink:#1f3226;--soft:#b9c9b8;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--navy);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -31,27 +31,27 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:spac
 .nr{display:flex;gap:14px;align-items:center}
 .snd{position:relative;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid #567a63;background:rgba(36,58,45,.6);color:#fff;font-size:16px;cursor:pointer;transition:.25s}
 .snd:hover,.snd[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
-#hero{min-height:100vh;padding-bottom:70px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(1200px 600px at 60% 30%,#3d5f49 0%,var(--navy) 70%)}
+#hero{min-height:100vh;padding:110px 6vw 60px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(1200px 600px at 60% 30%,#3d5f49 0%,var(--navy) 70%)}
 .float{position:absolute;border-radius:12px;padding:16px 18px;background:rgba(47,74,58,.8);border:1px solid #4d6e58;box-shadow:0 30px 60px rgba(0,0,0,.45);font-family:var(--mono);font-size:12px;line-height:1.7;color:#d8e8d2;animation:drift 9s ease-in-out infinite;white-space:pre}
 .float b{color:#b5d6ae;font-weight:400}.float u{text-decoration:none;color:#cfe6b8}
-.f1{left:4vw;top:17vh;animation-delay:-2s}.f2{left:30vw;top:22vh;opacity:.75;animation-delay:-5s}.f3{right:10vw;top:15vh;animation-delay:-1s}
+.f1{left:0;top:2%;animation-delay:-2s}.f3{right:0;top:30%;animation-delay:-1s}
 @keyframes drift{50%{transform:translateY(-14px)}}
-.portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:76vh;max-height:760px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.portrait{position:static;width:100%;max-width:380px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);animation:rise3 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translate(-50%,60px)}}
-.hero-copy{position:relative;z-index:2;animation:rise2 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero-content{flex:1;position:relative;z-index:2;animation:rise2 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise2{from{opacity:0;transform:translateY(40px)}}
-.hero-copy small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.hero-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:1;margin:14px 0 18px;max-width:9em}
+.hero-content small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.hero-content h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.08;margin:0 0 16px}
 .type{font-family:var(--mono);font-size:15px;color:#b5d6ae;margin-bottom:30px;min-height:22px}
 .type::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:14px;background:#f2f0ea;color:var(--ink);padding:8px 26px 8px 8px;border-radius:99px;font-family:var(--serif);font-style:italic;font-size:18px;transition:transform .3s,box-shadow .3s}
 .pill span{width:38px;height:38px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--sans);transition:transform .3s}
 .pill:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(156,199,159,.35)}.pill:hover span{transform:rotate(-45deg)}
 .pill.ghost{background:transparent;color:#fff;border:1px solid #567a63;padding:8px 26px}
-.quote{position:absolute;right:6vw;bottom:80px;z-index:2;max-width:290px;font-family:var(--serif);font-size:18px;line-height:1.35;color:#e6efe0;text-align:right}
-.quote b{display:block;font-weight:400;font-style:italic;font-size:30px;margin-top:6px}
+.quote{max-width:34ch;margin-top:34px;padding-left:16px;border-left:2px solid #567a63;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:#a9c3a4}
+.quote b{display:block;font-family:var(--mono);font-style:normal;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7f9c86;margin-top:10px}.quote b::before{content:"— "}
 #about{background:linear-gradient(180deg,#dde6cd,var(--sky));color:var(--ink);display:grid;grid-template-columns:minmax(260px,.8fr) 1.5fr;gap:6vw;align-items:center}
 .arch{aspect-ratio:3/4;background:var(--blue);border-radius:999px 999px 18px 18px;overflow:hidden;display:grid;place-items:center;font-family:var(--serif);font-size:90px}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s}.arch:hover img{transform:scale(1.05)}
@@ -113,7 +113,7 @@ footer{margin-top:70px;font-family:var(--mono);font-size:11px;letter-spacing:.1e
 #tilt svg{width:100%;height:100%;display:block}
 .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .07s}
 .blink .lid{transform:scaleY(1)}
-.hero-copy h1,.hero-copy small{text-shadow:0 2px 30px rgba(36,58,45,.95)}
+.hero-content h1,.hero-content small{text-shadow:0 2px 30px rgba(36,58,45,.95)}
 #certs{background:linear-gradient(#2a4334,var(--navy))}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:34px}
 .cert{border:1px solid #4d6e58;border-radius:14px;padding:26px;background:var(--navy2);display:flex;flex-direction:column;gap:10px;min-height:190px}
@@ -130,8 +130,8 @@ footer{margin-top:70px;font-family:var(--mono);font-size:11px;letter-spacing:.1e
 @media(max-width:860px){
 .links{position:fixed;inset:0 0 auto 0;flex-direction:column;background:var(--navy);padding:90px 6vw 30px;gap:18px;font-size:18px;transform:translateY(-100%);transition:transform .4s}
 .links.open{transform:none}.menu{display:block;position:relative;z-index:60}
-section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3{top:22vh;font-size:10px;right:4vw}
-.portrait{height:56vh}.hero-copy{margin-bottom:6vh}
+section{padding:90px 6vw}.float{display:none}.hero-inner{flex-direction:column;text-align:center}.quote,.sub{margin-left:auto;margin-right:auto}.quote{border-left:0;padding-left:0}.hero-buttons{justify-content:center}
+.portrait{max-width:260px}
 #about,#edu{grid-template-columns:1fr}.arch{max-width:340px}#numbers{grid-template-columns:1fr}
 .info{grid-template-columns:1fr;gap:20px}
 .card{width:78vw;margin-left:-39vw}.card[data-pos="-1"]{transform:translateX(-78%) translateZ(-260px) rotateY(32deg)}.card[data-pos="1"]{transform:translateX(78%) translateZ(-260px) rotateY(-32deg)}
@@ -139,6 +139,33 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 #about .label,#skills .label,#edu .label,#skills h2 em,#about h2 em{color:#4f7a5a}
 .ctrl button:hover,form button:hover{color:var(--ink)}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;max-width:1200px;margin:0 auto;width:100%}
+.hero-image{flex:1;display:flex;justify-content:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);border:1px solid #4d6e58;border-radius:99px;padding:7px 14px;margin-bottom:18px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(156,199,159,.2)}
+.sub{color:#d3e0cf;max-width:46ch;line-height:1.6;margin-bottom:28px}
+@keyframes rise3{from{opacity:0;transform:translateY(40px)}}
+/* shared brand system: one accent (sage), one card style, solid nav */
+nav{padding:16px 6vw}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(36,58,45,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(181,214,174,.14)}
+h2{scroll-margin-top:90px}
+.float,input,textarea,.cert,.card,#modal .box,#edu .entry{border-radius:var(--r)}
+.float,input,textarea,.cert{background:var(--card);border:1px solid var(--line)}
+.card{border:1px solid rgba(181,214,174,.25)}
+#edu .entry{background:rgba(255,255,255,.4);border:1px solid #b6c7ae;padding:36px}
+.cert:hover,input:focus,textarea:focus{border-color:var(--blue)}
+.pill span{background:var(--blue);color:var(--ink)}
+.pill:hover{background:var(--blue)}
+.pill.ghost:hover{background:transparent;border-color:var(--blue);color:var(--blue)}
+#count{color:var(--blue)}
+.links a:hover,.cert button:hover,.visit:hover,.vf:hover,.social a:hover{color:var(--blue)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,32,25,.88))}
+.card span,.card strong{position:relative;z-index:1}
+.pr{margin-bottom:12px}
+.pr b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.miss{padding:48px 24px;color:var(--ink);text-align:center;line-height:1.7}
+.ctab{display:block;text-align:center;padding:12px;background:var(--ink);color:#fff;font-family:var(--serif);font-style:italic}
 </style>
 </head>
 <body>
@@ -150,13 +177,20 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 </nav>
 
 <section id="hero">
+<div class="hero-inner">
+<div class="hero-content">
+<span class="badge">Available for Internships</span>
+<h1>Aspiring Web Developer &amp; Python Builder</h1>
+<div class="type" id="type"></div>
+<p class="sub">I'm Ashi Malhotra, an MCA (Integrated) student building clean, responsive web experiences.</p>
+<div class="hero-buttons"><a class="pill btn-primary" href="#work"><span>→</span>View my work</a><a class="pill ghost btn-secondary" href="Ashi%20Malhotra%20-%20Resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<div class="quote">“Turning ideas into clean code, one commit at a time.”<b>Ashi</b></div>
+</div>
+<div class="hero-image">
 <div class="float f1">students = {}
 <b>def</b> add_student(id, name):
     students[id] = name
     save_json(students)</div>
-<div class="float f2"><b>&lt;nav</b> class=<u>"navbar"</u><b>&gt;</b>
-  &lt;a href=<u>"#work"</u>&gt;
-<b>&lt;/nav&gt;</b></div>
 <div class="float f3"><b>SELECT</b> name, marks
 <b>FROM</b> students
 <b>WHERE</b> marks &gt; 80;</div>
@@ -192,13 +226,8 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 <path d="M193 258Q200 252 207 258M127 258L114 254M273 258L286 254" stroke="#d6a08a" stroke-width="3" fill="none" stroke-linecap="round"/>
 </g>
 </svg></div></div>
-<div class="hero-copy">
-<small>Hi, I'm Ashi Malhotra</small>
-<h1>Aspiring Web Developer &amp; Python Builder</h1>
-<div class="type" id="type"></div>
-<div class="btns"><a class="pill" href="#work"><span>→</span>See my work</a><a class="pill ghost" href="Ashi%20Malhotra%20-%20Resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
 </div>
-<div class="quote">“Kal ka sapna, aaj ki planning se poora hota hai!”<b>Ashi</b></div>
+</div>
 </section>
 
 <section id="about">
@@ -206,15 +235,15 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 <div class="reveal">
 <div class="label">About me</div>
 <h2>I'm Ashi, an MCA student who learns by <em>building</em> real projects.</h2>
-<p class="about-p">I'm pursuing an MCA (Integrated) at Raja Balwant Singh Management Technical Campus, Agra. I built a Python student record system and this portfolio. Next, I want to combine Python, SQL and front-end skills into full web apps, and I'm looking for an internship where I can learn from a team.</p>
+<p class="about-p">I'm pursuing an MCA (Integrated) at Raja Balwant Singh Management Technical Campus, Agra. I enjoy Python and SQL because they let me turn messy data and manual student records into clean, usable tools, like the Student Management System I built. I believe tomorrow's goals are built by today's planning, so I break every project into small steps and finish them one at a time. Next, I want to combine Python, SQL and front-end skills into full web apps, and I'm looking for an internship where I can learn from a team.</p>
 <div class="facts"><div><b>MCA (Int)</b><span>AKTU, Agra</span></div><div><b>Python · SQL</b><span>Back-end basics</span></div><div><b>HTML · CSS</b><span>Front-end</span></div></div>
 </div>
 </section>
 
 <section id="numbers">
-<div class="stat reveal"><b data-count="3">0</b><p>projects built so far, one still in progress</p></div>
-<div class="stat reveal"><b data-count="4">0</b><p>certificates and workshops completed</p></div>
-<div class="stat reveal"><b data-count="6">0</b><p>technologies learned: Python, SQL, HTML, CSS, Bootstrap, Java</p></div>
+<div class="stat reveal"><b data-count="3">3</b><p>projects built so far, one still in progress</p></div>
+<div class="stat reveal"><b data-count="4">4</b><p>certificates and workshops completed</p></div>
+<div class="stat reveal"><b data-count="6">6</b><p>technologies learned: Python, SQL, HTML, CSS, Bootstrap, Java</p></div>
 </section>
 
 <section id="work">
@@ -222,7 +251,7 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 <div class="stage" id="stage"></div>
 <div class="info">
 <div><small id="pTech"></small><h3 id="pTitle"></h3></div>
-<div><p id="pDesc"></p><div class="tech" id="pTools"></div><a class="visit" id="pLink" href="#" target="_blank" rel="noopener">Live demo</a><a class="visit" id="pCode" href="#" target="_blank" rel="noopener">View code</a></div>
+<div><p class="pr"><b>Problem</b><span id="pProb"></span></p><p class="pr"><b>Result</b><span id="pRes"></span></p><div class="tech" id="pTools"></div><a class="visit" id="pLink" href="#" target="_blank" rel="noopener">Live demo</a><a class="visit" id="pCode" href="#" target="_blank" rel="noopener">View code</a></div>
 <div class="ctrl"><button id="prev" aria-label="Previous project">←</button><span id="count"></span><button id="next" aria-label="Next project">→</button></div>
 </div>
 </section>
@@ -267,9 +296,9 @@ section{padding:90px 6vw}.f2,.quote{display:none}.f1{top:12vh;font-size:10px}.f3
 
 <script>
 const projects=[
-{title:"Student Management System",tech:"Python project",desc:"Add, view, search and delete student records. Data is saved in JSON files.",tools:"Python · JSON · File handling",link:"",code:"https://github.com/ashimalhotra1611/Student-Management-System",bg:"linear-gradient(135deg,#5d8a69,#1f3226)"},
-{title:"Personal Portfolio",tech:"Web development",desc:"This site: responsive, hosted on GitHub Pages, with a 3D project carousel and draggable skill bubbles.",tools:"HTML · CSS · JavaScript",link:"https://ashimalhotra1611.github.io/ashi--portofolio-/",code:"https://github.com/ashimalhotra1611/ashi--portofolio-",bg:"linear-gradient(135deg,#7da586,#2f4a3a)"},
-{title:"Placement Tracker",tech:"In progress",desc:"Track internship and placement applications in one place, built step by step with Django.",tools:"Python · Django",link:"",code:"https://github.com/ashimalhotra1611",bg:"linear-gradient(135deg,#486b55,#1d2f24)"}
+{title:"Student Management System",tech:"Python project",problem:"Keeping student records by hand is slow and easy to get wrong.",result:"A Python app that adds, views, searches and deletes student records, with data saved in JSON files.",tools:"Python · JSON · File handling",link:"",code:"https://github.com/ashimalhotra1611/Student-Management-System",shot:"screenshots/student-management.jpg",bg:"linear-gradient(135deg,#5d8a69,#1f3226)"},
+{title:"Personal Portfolio",tech:"Web development",problem:"I needed one place to show recruiters my skills, projects and certificates.",result:"A responsive, interactive site on GitHub Pages with a 3D project carousel, draggable skills and a working contact form.",tools:"HTML · CSS · JavaScript",link:"https://ashimalhotra1611.github.io/ashi--portofolio-/",code:"https://github.com/ashimalhotra1611/ashi--portofolio-",shot:"screenshots/portfolio.jpg",bg:"linear-gradient(135deg,#7da586,#2f4a3a)"},
+{title:"Placement Tracker",tech:"Django project",problem:"Internship and placement applications get scattered across emails, notes and spreadsheets.",result:"A Django app that keeps every application and its status in one place, with a dashboard, status chart, upcoming interviews, search and filter, and a resume matcher.",tools:"Python · Django",link:"",code:"https://github.com/ashimalhotra1611",shot:"screenshots/placement-tracker.jpg",bg:"linear-gradient(135deg,#486b55,#1d2f24)"}
 ];
 const skills=[{n:"Python",t:"dark",s:120},{n:"SQL",t:"dark",s:96},{n:"Java",t:"dark",s:92},{n:"HTML",t:"light",s:104},{n:"CSS",t:"light",s:100},{n:"Bootstrap",t:"light",s:112},{n:"Django",t:"dark",s:90}];
 const $=id=>document.getElementById(id);
@@ -304,11 +333,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* carousel */
 const stage=$('stage');let cur=0;
-projects.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.background=p.bg;c.innerHTML=`<span>${p.tech}</span><strong>${p.title}</strong>`;c.onclick=()=>go(i);stage.appendChild(c)});
+projects.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.background=p.bg;c.innerHTML=`<img src="${p.shot}" alt="${p.title} screenshot" onerror="this.remove()"><span>${p.tech}</span><strong>${p.title}</strong>`;c.onclick=()=>go(i);stage.appendChild(c)});
 const cards=[...stage.children];
 function go(i){const n=projects.length;cur=(i+n)%n;tone(200,.35,'sine',.05,600);
  cards.forEach((c,k)=>{let d=k-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;c.dataset.pos=Math.abs(d)>1?'far':d});
- const p=projects[cur];$('pTitle').textContent=p.title;$('pTech').textContent=p.tech;$('pDesc').textContent=p.desc;$('pTools').textContent=p.tools;
+ const p=projects[cur];$('pTitle').textContent=p.title;$('pTech').textContent=p.tech;$('pProb').textContent=p.problem;$('pRes').textContent=p.result;$('pTools').textContent=p.tools;
  $('pLink').style.display=p.link?'inline-block':'none';$('pLink').href=p.link||'#';$('pCode').href=p.code;
  $('count').textContent=(cur+1)+' / '+n}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
@@ -359,16 +388,28 @@ const certs=[{title:"Responsive Web Design",by:"freeCodeCamp, approx. 300 hours"
 $('cgrid').innerHTML=certs.map((c,i)=>`<div class="cert reveal"><small>${c.by}${c.year?' · '+c.year:''}</small><h3>${c.title}</h3><div class="cact"><button data-i="${i}">View certificate</button>${c.verify?`<a class="vf" href="${c.verify}" target="_blank" rel="noopener">Verify online</a>`:''}</div></div>`).join('');
 $('cgrid').querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const modal=$('modal');
-$('cgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=certs[b.dataset.i].file;
- $('mbody').innerHTML=/\.pdf$/i.test(f)?`<iframe src="${f}" title="Certificate"></iframe>`:`<img src="${f}" alt="Certificate" onerror="this.alt='Certificate file not found. Add it to your repo at ${f}';this.style.padding='40px'">`;
- modal.classList.add('open')};
+$('cgrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=certs[b.dataset.i].file,box=$('mbody');
+ const miss=()=>{box.innerHTML=`<p class="miss">Certificate file not found.<br>Upload it to your repo as <b>${f}</b> and refresh.</p>`};
+ modal.classList.add('open');box.innerHTML='<p class="miss">Loading...</p>';
+ try{const r=await fetch(f,{method:'HEAD'});if(!r.ok)return miss()}catch(err){}
+ box.innerHTML=(/\.pdf$/i.test(f)?`<iframe src="${f}" title="Certificate"></iframe>`:`<img src="${f}" alt="Certificate" onerror="this.parentNode.innerHTML='<p class=miss>Certificate file not found. Upload it to your repo as ${f}</p>'">`)+`<a class="ctab" href="${f}" target="_blank" rel="noopener">Open in new tab</a>`};
 modal.onclick=e=>{if(e.target===modal||e.target.id==='mx')modal.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
-/* contact form: opens the visitor's email app with the message filled in */
-$('form').addEventListener('submit',e=>{e.preventDefault();
- const body=encodeURIComponent($('m').value+'\n\n'+$('n').value+' ('+$('e').value+')');
- location.href='mailto:ashimalhotra1611@gmail.com?subject='+encodeURIComponent('Portfolio message from '+$('n').value)+'&body='+body;
- $('note').textContent='Your email app should open with the message ready to send.';tone(660,.15);setTimeout(()=>tone(880,.22),120)});
+/* contact form: sends straight to Ashi's inbox through FormSubmit; falls back to the visitor's email app */
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+ const btn=e.currentTarget.querySelector('button'),n=$('n').value,em=$('e').value,m=$('m').value;
+ btn.disabled=true;$('note').textContent='Sending...';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/ashimalhotra1611@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({name:n,email:em,message:m,_subject:'Portfolio message from '+n,_template:'table',_captcha:'false'})});
+  const d=await r.json();
+  if(!(r.ok&&String(d.success)==='true'))throw new Error('not sent');
+  $('note').textContent='Thank you, '+n+'! Your message has been sent.';e.currentTarget.reset();tone(660,.15);setTimeout(()=>tone(880,.22),120);
+ }catch(err){
+  $('note').textContent='Could not send directly, opening your email app instead.';
+  location.href='mailto:ashimalhotra1611@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+em+')');
+ }
+ btn.disabled=false});
 </script>
 </body>
 </html>
