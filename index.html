@@ -69,8 +69,8 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:spac
 .card strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,56px);line-height:1}
 .card span{font-family:var(--mono);font-size:12px;opacity:.85}
 .card[data-pos="0"]{transform:none}
-.card[data-pos="-1"]{transform:translateX(-62%) translateZ(-260px) rotateY(32deg);filter:brightness(.55)}
-.card[data-pos="1"]{transform:translateX(62%) translateZ(-260px) rotateY(-32deg);filter:brightness(.55)}
+.card[data-pos="-1"]{transform:translateX(-90%) translateZ(-260px) rotateY(32deg);filter:brightness(.55)}
+.card[data-pos="1"]{transform:translateX(90%) translateZ(-260px) rotateY(-32deg);filter:brightness(.55)}
 .card[data-pos="far"]{opacity:0;pointer-events:none;transform:translateZ(-500px)}
 .info{display:grid;grid-template-columns:1.1fr 1.2fr auto;gap:5vw;align-items:end}
 .info small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -134,7 +134,7 @@ section{padding:90px 6vw}.float{display:none}.hero-inner{flex-direction:column;t
 .portrait{max-width:260px}
 #about,#edu{grid-template-columns:1fr}.arch{max-width:340px}#numbers{grid-template-columns:1fr}
 .info{grid-template-columns:1fr;gap:20px}
-.card{width:78vw;margin-left:-39vw}.card[data-pos="-1"]{transform:translateX(-78%) translateZ(-260px) rotateY(32deg)}.card[data-pos="1"]{transform:translateX(78%) translateZ(-260px) rotateY(-32deg)}
+.card{width:78vw;margin-left:-39vw}.card[data-pos="-1"]{transform:translateX(-92%) translateZ(-260px) rotateY(32deg)}.card[data-pos="1"]{transform:translateX(92%) translateZ(-260px) rotateY(-32deg)}
 .legend{position:static;margin:20px 0}.field{inset:330px 0 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 #about .label,#skills .label,#edu .label,#skills h2 em,#about h2 em{color:#4f7a5a}
@@ -298,7 +298,7 @@ h2{scroll-margin-top:90px}
 const projects=[
 {title:"Student Management System",tech:"Python project",problem:"Keeping student records by hand is slow and easy to get wrong.",result:"A Python app that adds, views, searches and deletes student records, with data saved in JSON files.",tools:"Python · JSON · File handling",link:"",code:"https://github.com/ashimalhotra1611/Student-Management-System",shot:"screenshots/student-management.jpg",bg:"linear-gradient(135deg,#5d8a69,#1f3226)"},
 {title:"Personal Portfolio",tech:"Web development",problem:"I needed one place to show recruiters my skills, projects and certificates.",result:"A responsive, interactive site on GitHub Pages with a 3D project carousel, draggable skills and a working contact form.",tools:"HTML · CSS · JavaScript",link:"https://ashimalhotra1611.github.io/ashi--portofolio-/",code:"https://github.com/ashimalhotra1611/ashi--portofolio-",shot:"screenshots/portfolio.jpg",bg:"linear-gradient(135deg,#7da586,#2f4a3a)"},
-{title:"Placement Tracker",tech:"Django project",problem:"Internship and placement applications get scattered across emails, notes and spreadsheets.",result:"A Django app that keeps every application and its status in one place, with a dashboard, status chart, upcoming interviews, search and filter, and a resume matcher.",tools:"Python · Django",link:"",code:"https://github.com/ashimalhotra1611",shot:"screenshots/placement-tracker.jpg",bg:"linear-gradient(135deg,#486b55,#1d2f24)"}
+{title:"Placement Tracker",tech:"Django project",problem:"Internship and placement applications get scattered across emails, notes and spreadsheets.",result:"A Django app that keeps every application and its status in one place, with a dashboard, status chart, upcoming interviews, search and filter, and a resume matcher.",tools:"Python · Django",link:"",code:"https://github.com/ashimalhotra1611",shot:"placement-tracker (1).jpg",bg:"linear-gradient(135deg,#486b55,#1d2f24)"}
 ];
 const skills=[{n:"Python",t:"dark",s:120},{n:"SQL",t:"dark",s:96},{n:"Java",t:"dark",s:92},{n:"HTML",t:"light",s:104},{n:"CSS",t:"light",s:100},{n:"Bootstrap",t:"light",s:112},{n:"Django",t:"dark",s:90}];
 const $=id=>document.getElementById(id);
@@ -333,7 +333,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* carousel */
 const stage=$('stage');let cur=0;
-projects.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.background=p.bg;c.innerHTML=`<img src="${p.shot}" alt="${p.title} screenshot" onerror="this.remove()"><span>${p.tech}</span><strong>${p.title}</strong>`;c.onclick=()=>go(i);stage.appendChild(c)});
+projects.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.background=p.bg;c.innerHTML=`<img src="${p.shot}" alt="${p.title} screenshot" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.split('/').pop()}else{this.remove()}"><span>${p.tech}</span><strong>${p.title}</strong>`;c.onclick=()=>go(i);stage.appendChild(c)});
 const cards=[...stage.children];
 function go(i){const n=projects.length;cur=(i+n)%n;tone(200,.35,'sine',.05,600);
  cards.forEach((c,k)=>{let d=k-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;c.dataset.pos=Math.abs(d)>1?'far':d});
@@ -381,18 +381,20 @@ addEventListener('pointerdown',e=>aim(e.clientX,e.clientY));
  requestAnimationFrame(loop)})();
 (function blink(){av.classList.add('blink');setTimeout(()=>av.classList.remove('blink'),130);setTimeout(blink,2500+Math.random()*3000)})();
 /* certificates: add more entries here. Put the image or PDF in a certificates/ folder of your repo */
-const certs=[{title:"Responsive Web Design",by:"freeCodeCamp, approx. 300 hours",year:"2026",file:"certificates/responsive-web-design.pdf",verify:"https://freecodecamp.org/certification/fcc-680032c5-cc9a-4565-8a88-99964b2e47cf/responsive-web-design-v9"},
-{title:"Python Essentials 1",by:"Cisco Networking Academy",year:"2026",file:"certificates/python-essentials-1.pdf"},
-{title:"Databases for Developers: Foundations",by:"Oracle Dev Gym",year:"",file:"certificates/oracle-databases-foundations.pdf"},
-{title:"Cyber Security & Internet Safety",by:"National Workshop, RBSMTC Agra",year:"2024",file:"certificates/cyber-security-workshop.jpg"}];
+const certs=[{title:"Responsive Web Design",by:"freeCodeCamp, approx. 300 hours",year:"2026",file:"certificates/responsive-web-design.pdf",alt:["certificates/responsive-web-design__2_.pdf", "certificates/responsive-web-design (2).pdf", "responsive-web-design__2_.pdf", "responsive-web-design (2).pdf", "responsive-web-design.pdf"],verify:"https://freecodecamp.org/certification/fcc-680032c5-cc9a-4565-8a88-99964b2e47cf/responsive-web-design-v9"},
+{title:"Python Essentials 1",by:"Cisco Networking Academy",year:"2026",file:"certificates/python-essentials-1.pdf",alt:["certificates/Python_Essentials_1_certificate_ashimalhotra1611-gmail-com_5958176c-4c8f-44fb-bc07-3dd1db6b7fe1.pdf", "Python_Essentials_1_certificate_ashimalhotra1611-gmail-com_5958176c-4c8f-44fb-bc07-3dd1db6b7fe1.pdf", "python-essentials-1.pdf"]},
+{title:"Databases for Developers: Foundations",by:"Oracle Dev Gym",year:"",file:"certificates/oracle-databases-foundations.pdf",alt:["certificates/oracle_responsive_website.pdf", "oracle_responsive_website.pdf", "oracle-databases-foundations.pdf"]},
+{title:"Cyber Security & Internet Safety",by:"National Workshop, RBSMTC Agra",year:"2024",file:"certificates/cyber-security-workshop.jpg",alt:["Cyber Security Workshop Certificate.png","certificates/Cyber Security Workshop Certificate.png","certificates/Cyber_Security_Workshop_Certificate.png", "certificates/cyber-security-workshop.png", "Cyber_Security_Workshop_Certificate.png", "cyber-security-workshop.png", "cyber-security-workshop.jpg"]}];
 $('cgrid').innerHTML=certs.map((c,i)=>`<div class="cert reveal"><small>${c.by}${c.year?' · '+c.year:''}</small><h3>${c.title}</h3><div class="cact"><button data-i="${i}">View certificate</button>${c.verify?`<a class="vf" href="${c.verify}" target="_blank" rel="noopener">Verify online</a>`:''}</div></div>`).join('');
 $('cgrid').querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const modal=$('modal');
-$('cgrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const f=certs[b.dataset.i].file,box=$('mbody');
- const miss=()=>{box.innerHTML=`<p class="miss">Certificate file not found.<br>Upload it to your repo as <b>${f}</b> and refresh.</p>`};
+$('cgrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=certs[b.dataset.i],box=$('mbody');
  modal.classList.add('open');box.innerHTML='<p class="miss">Loading...</p>';
- try{const r=await fetch(f,{method:'HEAD'});if(!r.ok)return miss()}catch(err){}
- box.innerHTML=(/\.pdf$/i.test(f)?`<iframe src="${f}" title="Certificate"></iframe>`:`<img src="${f}" alt="Certificate" onerror="this.parentNode.innerHTML='<p class=miss>Certificate file not found. Upload it to your repo as ${f}</p>'">`)+`<a class="ctab" href="${f}" target="_blank" rel="noopener">Open in new tab</a>`};
+ let f=null;
+ for(const n of [c.file,...(c.alt||[])]){try{const r=await fetch(encodeURI(n),{method:'HEAD'});if(r.ok){f=n;break}}catch(err){f=n;break}}
+ if(!f){box.innerHTML=`<p class="miss">Certificate file not found.<br>Upload it to your repo as <b>${c.file}</b> and refresh.</p>`;return}
+ const u=encodeURI(f);
+ box.innerHTML=(/\.pdf$/i.test(f)?`<iframe src="${u}" title="Certificate"></iframe>`:`<img src="${u}" alt="Certificate">`)+`<a class="ctab" href="${u}" target="_blank" rel="noopener">Open in new tab</a>`};
 modal.onclick=e=>{if(e.target===modal||e.target.id==='mx')modal.classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 /* contact form: sends straight to Ashi's inbox through FormSubmit; falls back to the visitor's email app */
